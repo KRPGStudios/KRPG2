@@ -118,19 +118,20 @@ export class Kevin {
     }
 
     applyStatChange(input) {
-        const isEncodedInstruction = /^[hsmcgqdri][pm]\d+$/.test(input);
+        const before = new Map(this.getStats());
 
-        if (isEncodedInstruction) {
+        if (/^[hsmcgqdri][pm]\d+$/.test(input)) {
             this.parseStatInstruction(input);
-            return;
+        } else {
+            const effects = this.itemEffects.get(input);
+            if (!effects) {
+                console.log('Retard');
+                return;
+            }
+            effects.forEach(effect => effect());
         }
 
-        const effects = this.itemEffects.get(input);
-        if (!effects) {
-            console.log('Retard');
-            return;
-        }
-        effects.forEach(effect => effect());
+        this.setStats(before);
     }
 
     setHp(amount) {
@@ -192,17 +193,19 @@ export class Kevin {
         ];
     }
 
-    setStats() {
-      const stats = document.getElementById('stats-panel');
-      stats.innerHTML = '';
-    
-      const statSheet = this.getStats();
-      statSheet.forEach((stat) => {
-        const p = document.createElement('P');
-        p.innerHTML = `${stat[0]}: ${stat[1]}`;
+    setStats(before = new Map()) {
+        const panel = document.getElementById('stats-panel');
+        panel.innerHTML = '';
 
-        stats.appendChild(p);
-      });
+        this.getStats().forEach(([name, value]) => {
+            const p = document.createElement('p');
+            p.textContent = `${name}: ${value}`;
+
+            const old = before.get(name);
+            p.style.color = value > old ? 'green' : value < old ? 'red' : 'grey';
+
+            panel.appendChild(p);
+        });
     }
 
     printStatSheet() {
