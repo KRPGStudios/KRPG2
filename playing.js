@@ -524,9 +524,9 @@ function date3(branch) {
         curr = new story('suicune', [
           'You go up to Noah and try to slap his ass but due to your weak girthy thrust it has no effect.',
           'Noah: Fuck is you playin G? On dead homies, that some weak shit. Get yo bitch ass out of my face ‘for I finna fuck you up. #sprite=noah',
-          'Noah stone cold stutters you right in the penis, causing your balls to swell with pain, decreasing your already measly girthy thrust, alongside hp and rizz. #statchange=gm2 sprite=none',
-          'Noah in an attempt to walk away accidentally walks inside the IKEA as you follow in pursuit profusely apologizing with slurred words. #statchange=hm1',
-          '#statchange=rm1 returntomain'
+          'Noah stone cold stutters you right in the penis, causing your balls to swell with pain, decreasing your already measly girthy thrust, alongside hp and rizz. #statchange=gm2 statchange=hm1 statchange=rm1 sprite=none',
+          'Noah in an attempt to walk away accidentally walks inside the IKEA as you follow in pursuit profusely apologizing with slurred words.',
+          '#returntomain'
         ]);
       }
       break;

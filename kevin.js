@@ -17,6 +17,9 @@ export class Kevin {
         this.rizz = 9;
         this.intelligence = 12;
 
+        //not stats
+        this.pendingSnapshot = null;
+
         this.statMap = new Map([
             ['h', 'setHp'],
             ['s', 'setStamina'],
@@ -79,7 +82,7 @@ export class Kevin {
                 () => this.setRizz(-1),
                 () => this.setIntelligence(-1)
             ]],
-            ['aderall', [
+            ['adderall', [
                 () => this.setIntelligence(3),
                 () => this.setGirthyThrust(-3)
             ]]
@@ -118,21 +121,26 @@ export class Kevin {
     }
 
     applyStatChange(input) {
-        const before = new Map(this.getStats());
-
-        if (/^[hsmcgqdri][pm]\d+$/.test(input)) {
-            this.parseStatInstruction(input);
-        } else {
-            const effects = this.itemEffects.get(input);
-            if (!effects) {
-                console.log('Retard');
-                return;
-            }
-            effects.forEach(effect => effect());
-        }
-
-        this.setStats(before);
+    if (!this.pendingSnapshot) {
+        this.pendingSnapshot = new Map(this.getStats());
+        queueMicrotask(() => {
+            if (input !== 'leave store') this.setStats(this.pendingSnapshot);
+            this.pendingSnapshot = null;
+        });
     }
+
+    if (/^[hsmcgqdri][pm]\d+$/.test(input)) {
+        this.parseStatInstruction(input);
+        return;
+    }
+
+    const effects = this.itemEffects.get(input);
+    if (!effects) {
+        console.log('Retard');
+        return;
+    }
+    effects.forEach(effect => effect());
+}
 
     setHp(amount) {
         this.hp = Math.max(0, Math.min(20, this.hp + amount));
