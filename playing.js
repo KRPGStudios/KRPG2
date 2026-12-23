@@ -206,26 +206,26 @@ function date1(branch) {
       if (intel >= 16) {
         console.log('GOAT');
         curr = new story('goat car', [
-          'You quickly build a masterpiece of a vehicle able to rival any trash car made ever. You look at the enemy, his car is weak, trash, and horrible. You know you will dominate this race.  Even Noah begins to gain confidence. #sprite=trashcar',
+          '(intelligence is 16 or over, skill check passed) You quickly build a masterpiece of a vehicle able to rival any trash car made ever. You look at the enemy, his car is weak, trash, and horrible. You know you will dominate this race.  Even Noah begins to gain confidence. #sprite=trashcar',
           '#returntomain sprite=none'
         ]);
       } else if (intel >= 11) {
         console.log('FINE');
         curr = new story('fine car', [
-          'You efficiently build your car into a working state as you look at your adversaries car you can tell yours looks in better shape. #sprite=trashcar',
+          '(intelligence is 11 or over, skill check passed) You efficiently build your car into a working state as you look at your adversaries car you can tell yours looks in better shape. #sprite=trashcar',
           '#returntomain sprite=none'
         ]);
       } else if (intel >= 8) {
         console.log('SHIT');
         curr = new story('ass car', [
-          'You build your car with every part in the garbage and minimal precision as you feel this race may be closer than you initially assumed. #sprite=trashcar',
+          '(intelligence is less than 11, skill check failed) You build your car with every part in the garbage and minimal precision as you feel this race may be closer than you initially assumed. #sprite=trashcar',
           'Your flimsy car gets pushed to the roadside, sweat beading down your face with concern. #sprite=none',
           '#returntomain'
         ]);
       } else {
         console.log('SHIT (high confidence)');
         curr = new story('shit car', [
-          'You build your car much quicker than the adversary, your confidence of winning this race is through the roof. Nothing can stop you now! #sprite=trashcar',
+          '(intelligence is less than 8, skill check failed) You build your car much quicker than the adversary, your confidence of winning this race is through the roof. Nothing can stop you now! #sprite=trashcar',
           'You push your car to I-15. It sways easily, but that means its more aerodynamic! Noah expresses his concern, but he isnt the master gambler! #sprite=none',
           '#returntomain'
         ]);

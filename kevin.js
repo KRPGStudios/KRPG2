@@ -121,26 +121,26 @@ export class Kevin {
     }
 
     applyStatChange(input) {
-    if (!this.pendingSnapshot) {
-        this.pendingSnapshot = new Map(this.getStats());
-        queueMicrotask(() => {
-            if (input !== 'leave store') this.setStats(this.pendingSnapshot);
-            this.pendingSnapshot = null;
-        });
-    }
+        if (!this.pendingSnapshot) {
+            this.pendingSnapshot = new Map(this.getStats());
+            queueMicrotask(() => {
+                if (input !== 'leave store') this.setStats(this.pendingSnapshot);
+                this.pendingSnapshot = null;
+            });
+        }
 
-    if (/^[hsmcgqdri][pm]\d+$/.test(input)) {
-        this.parseStatInstruction(input);
-        return;
-    }
+        if (/^[hsmcgqdri][pm]\d+$/.test(input)) {
+            this.parseStatInstruction(input);
+            return;
+        }
 
-    const effects = this.itemEffects.get(input);
-    if (!effects) {
-        console.log('Retard');
-        return;
+        const effects = this.itemEffects.get(input);
+        if (!effects) {
+            console.log('Retard');
+            return;
+        }
+        effects.forEach(effect => effect());
     }
-    effects.forEach(effect => effect());
-}
 
     setHp(amount) {
         this.hp = Math.max(0, Math.min(20, this.hp + amount));
