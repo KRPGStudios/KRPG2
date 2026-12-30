@@ -13,6 +13,7 @@ export class Kevin {
         this.special_moves = ['Tel-Aviv-Smash'];
         this.items = [];
         this.date_endings = new Array(9);
+        this.date_boost = 0;
         this.dexterity = 8;
         this.rizz = 9;
         this.intelligence = 12;
@@ -33,59 +34,61 @@ export class Kevin {
         ]);
 
         this.itemEffects = new Map([
-            ['clav', [
-                () => this.setCourage(2),
-                () => this.setRizz(3),
-                () => this.setHp(-2),
-                () => this.setIntelligence(-2)
-            ]],
-            ['steroids', [
-                () => this.setHp(3),
-                () => this.setStamina(2),
-                () => this.setMp(-3),
-                () => this.setGirthyThrust(-2)
-            ]],
-            ['nord vpn', []],
-            ['yarmulke', [
-                () => this.setJewish()
-            ]],
-            ['israeli flag body pillow', [
-                () => this.setGirthyThrust(3),
-                () => this.setIntelligence(-2)
-            ]],
-            ['storm cosplay', []],
-            ['kitty cat :3', [
-                () => this.addItem('kitty cat :3')
-            ]],
-            ['leave store', [
-                () => document.dispatchEvent(new CustomEvent('done-gambling', {
+            ['clav', () => {
+                this.setCourage(2);
+                this.setRizz(3);
+                this.setHp(-2);
+                this.setIntelligence(-2);
+            }],
+            ['steroids', () => {
+                this.setHp(3);
+                this.setStamina(2);
+                this.setMp(-3);
+                this.setGirthyThrust(-2);
+            }],
+            ['nord vpn', () => { }],    //does jack shit
+            ['yarmulke', () => {
+                this.setJewish();
+            }],
+            ['israeli flag body pillow', () => {
+                this.setGirthyThrust(3);
+                this.setIntelligence(-2);
+            }],
+            ['storm cosplay', () => {
+                this.addItem('storm cosplay');
+            }],
+            ['kitty cat :3', () => {
+                this.addItem('kitty cat :3');
+            }],
+            ['leave store', () => {
+                document.dispatchEvent(new CustomEvent('done-gambling', {
                     detail: { myVar }
-                }))
-            ]],
-            ['hentai game', [
-                () => this.setMp(3),
-                () => this.setStamina(-2)
-            ]],
-            ['penis curling', [
-                () => this.setDexterity(5),
-                () => this.setGirthyThrust(-2),
-                () => this.setCourage(-2),
-                () => this.setIntelligence(1)
-            ]],
-            ['mystery sludge', [
-                () => this.setHp(-1),
-                () => this.setStamina(-1),
-                () => this.setMp(-1),
-                () => this.setCourage(-1),
-                () => this.setGirthyThrust(-1),
-                () => this.setDexterity(-1),
-                () => this.setRizz(-1),
-                () => this.setIntelligence(-1)
-            ]],
-            ['adderall', [
-                () => this.setIntelligence(3),
-                () => this.setGirthyThrust(-3)
-            ]]
+                }));
+            }],
+            ['hentai game', () => {
+                this.setMp(3);
+                this.setStamina(-2);
+            }],
+            ['penis curling', () => {
+                this.setDexterity(5);
+                this.setGirthyThrust(-2);
+                this.setCourage(-2);
+                this.setIntelligence(1);
+            }],
+            ['mystery sludge', () => {
+                this.setHp(-1);
+                this.setStamina(-1);
+                this.setMp(-1);
+                this.setCourage(-1);
+                this.setGirthyThrust(-1);
+                this.setDexterity(-1);
+                this.setRizz(-1);
+                this.setIntelligence(-1);
+            }],
+            ['adderall', () => {
+                this.setIntelligence(3);
+                this.setGirthyThrust(-3);
+            }]
         ]);
     }
 
@@ -134,12 +137,12 @@ export class Kevin {
             return;
         }
 
-        const effects = this.itemEffects.get(input);
-        if (!effects) {
+        const effect = this.itemEffects.get(input);
+        if (!effect) {
             console.log('Retard');
             return;
         }
-        effects.forEach(effect => effect());
+        effect();
     }
 
     setHp(amount) {
@@ -176,6 +179,10 @@ export class Kevin {
 
     setIntelligence(amount) {
         this.intelligence = Math.max(0, Math.min(20, this.intelligence + amount));
+    }
+
+    setDateBoost(bonus) {
+        this.date_boost += bonus;
     }
 
     setJewish() { this.jewish = true; }

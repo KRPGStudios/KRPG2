@@ -436,7 +436,7 @@ function date3(branch) {
     case '4':
       if (kevin.dexterity < 12) {
         curr = new story('nidoran male', [
-          'You stand up and leave, tripping over the host’s dead hand. Noah begins to laugh at you and you begin to cry a little. #statchange=gm2',
+          '(dexterity is less than 12, skill check failed) You stand up and leave, tripping over the host’s dead hand. Noah begins to laugh at you and you begin to cry a little. #statchange=gm2',
           '#returntomain'
         ]);
       } else {
@@ -484,7 +484,7 @@ function date3(branch) {
     case '7':
       if (kevin.jewish) {
         curr = new story('trevenaunt', [
-          'A star of david falls beneath you and Noah and breaks your fall as you both fall in an upright position. #background=jewish',
+          '(Kevin is jewish, skill check passed) A star of david falls beneath you and Noah and breaks your fall as you both fall in an upright position. #background=jewish',
           '#returntomain'
         ]);
       } else {
@@ -513,7 +513,7 @@ function date3(branch) {
     case '9':
       if (kevin.girthy_thrust >= 15) {
         curr = new story('azumarill', [
-          'You go up to Noah and slap the shit out of his ass.',
+          '(girthy thrust is 15 or more, skill check passed) You go up to Noah and slap the shit out of his ass.',
           'He jumps up in the air like a cartoon character.',
           'Noah: WAHHHHHHHHHHHHHHHH! #sprite=noah',
           'Kevin: SHUT THE FUCK UP, WE’RE GOING TO IKEA YOU SLUT!',
@@ -522,7 +522,7 @@ function date3(branch) {
         ]);
       } else {
         curr = new story('suicune', [
-          'You go up to Noah and try to slap his ass but due to your weak girthy thrust it has no effect.',
+          '(girthy thrust is less than 15, skill check failed) You go up to Noah and try to slap his ass but due to your weak girthy thrust it has no effect.',
           'Noah: Fuck is you playin G? On dead homies, that some weak shit. Get yo bitch ass out of my face ‘for I finna fuck you up. #sprite=noah',
           'Noah stone cold stutters you right in the penis, causing your balls to swell with pain, decreasing your already measly girthy thrust, alongside hp and rizz. #statchange=gm2 statchange=hm1 statchange=rm1 sprite=none',
           'Noah in an attempt to walk away accidentally walks inside the IKEA as you follow in pursuit profusely apologizing with slurred words.',
@@ -579,7 +579,7 @@ function date3(branch) {
       drinkCounter = 5;
       if (kevin.rizz >= 14) {
         curr = new story('Aegislash', [
-          'Noah looks up at you with admiration.',
+          '(Rizz is 14 or more, skill check passed) Noah looks up at you with admiration.',
           'Noah: Holy Toledo would I ever! #sprite=cutenoah',
           'The lead writer of this game really doesn’t want to write a gay sex scene so if you want one go to pornhub or something man i dont know. Look up 2 fat gay men or smth. #background=dark sprite=none',
           'After getting your little rocks off, you decide to return to the casino. #background=casino',
@@ -592,7 +592,7 @@ function date3(branch) {
         dateInt += 2;
       } else if (kevin.rizz >= 10) {
         curr = new story('Vikavolt', [
-          'Noah looks at you and shrugs his shoulders.',
+          '(Rizz is 10 or more, skill check passed) Noah looks at you and shrugs his shoulders.',
           'Noah: eh sure whatever man #sprite=noah',
           'They proceed to have whatever you believe the most middling sex is. #background=dark sprite=none',
           'After suiting back up, you decide to hit the \'ol dusty trail.',
@@ -608,7 +608,7 @@ function date3(branch) {
         dateInt += 1;
       } else {
         curr = new story('Medicham', [
-          'Noah starts laughing.',
+          '(Rizz is less than 10, skill check failed) Noah starts laughing.',
           'Noah: Sex? WITH YOU? AH HELL NAH. #sprite=noah',
           'Noah proceeds to walk away as you cry in shame over your lack of rizz.#background=dark sprite=none',
           'After retreating to the back of the ikea kitchen to jerk your little weenie, you decide to soothe your sorrows using the casino.',
